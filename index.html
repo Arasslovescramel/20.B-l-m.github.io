@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Deneme Site</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    background-image: 
+      linear-gradient(90deg, #222 1px, transparent 1px),
+      linear-gradient(#222 1px, transparent 1px);
+    background-size: 40px 40px;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  button {
+    padding: 15px 25px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .blue {
+    background-color: #3498db;
+    color: white;
+  }
+
+  .gold {
+    background-color: #d4af37;
+    color: black;
+  }
+
+  #message {
+    color: white;
+    margin-top: 20px;
+    font-size: 18px;
+  }
+
+  /* sallanma animasyonu */
+  @keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(10px, 0); }
+    50% { transform: translate(-10px, 0); }
+    75% { transform: translate(10px, 0); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .shake {
+    animation: shake 0.4s;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="main">
+  <button class="blue" onclick="randomSound()">
+    20.Bölümden rasgele ses al
+  </button>
+
+  <button class="gold" onclick="shakeScreen()">
+    ?
+  </button>
+
+  <div id="message"></div>
+</div>
+
+<script>
+function shakeScreen() {
+  const el = document.getElementById("main");
+  el.classList.add("shake");
+
+  setTimeout(() => {
+    el.classList.remove("shake");
+  }, 400);
+}
+
+function randomSound() {
+  const messages = [
+    "?-Doğru seçeneği yapın.",
+    "Zaten işimiz bitmedi mi?",
+    "Ne?",
+    "Tamam sen onu hallet"
+  ];
+
+  let chance = Math.random();
+
+  if (chance <= 0.25) {
+    let randomIndex = Math.floor(Math.random() * messages.length);
+    document.getElementById("message").innerText = messages[randomIndex];
+  } else {
+    document.getElementById("message").innerText = "Hiçbir şey olmadı.";
+  }
+}
+</script>
+
+</body>
+</html>
